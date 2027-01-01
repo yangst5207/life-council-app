@@ -1,0 +1,94 @@
+/* 人生选择智囊团 — base design system (expanded with components in Task 6/7). */
+:root {
+  --bg: #071018;
+  --bg-deep: #04090f;
+  --surface: #0d1a27;
+  --surface-2: #122334;
+  --surface-3: #182e43;
+  --line: rgba(160, 196, 226, 0.14);
+  --line-strong: rgba(160, 196, 226, 0.26);
+  --text: #edf4fb;
+  --text-soft: #c5d3e2;
+  --muted: #8fa4b8;
+  --faint: #61778d;
+  --gold: #e6bb72;
+  --gold-strong: #f4cf8d;
+  --gold-dim: rgba(230, 187, 114, 0.13);
+  --blue: #5ea9ff;
+  --teal: #3dd6c6;
+  --amber: #e2a04f;
+  --rose: #e06b85;
+  --danger: #ff7a86;
+  --danger-bg: rgba(255, 122, 134, 0.1);
+  --warn: #f0b85a;
+  --warn-bg: rgba(240, 184, 90, 0.1);
+  --ok: #5ed6a4;
+  --ok-bg: rgba(94, 214, 164, 0.1);
+  --info: #6fb6f5;
+  --info-bg: rgba(111, 182, 245, 0.1);
+  --radius-sm: 10px;
+  --radius: 16px;
+  --radius-lg: 22px;
+  --shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
+  --font: "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans SC", "Segoe UI", system-ui, sans-serif;
+  --serif: "Songti SC", "STSong", "SimSun", Georgia, serif;
+  --nav-h: 66px;
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-top: env(safe-area-inset-top, 0px);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0;
+  min-height: 100dvh;
+  color: var(--text);
+  background:
+    radial-gradient(1100px 620px at 82% -10%, rgba(38, 102, 158, 0.24), transparent 62%),
+    radial-gradient(760px 520px at -10% 30%, rgba(230, 187, 114, 0.07), transparent 65%),
+    var(--bg);
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.65;
+  letter-spacing: 0.01em;
+  overflow-x: hidden;
+}
+::selection { background: rgba(230, 187, 114, 0.32); color: #fff; }
+a { color: var(--blue); }
+button, input, textarea, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: not-allowed; opacity: 0.55; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; border-radius: 6px; }
+[hidden] { display: none !important; }
+
+.skip-link {
+  position: fixed; left: 12px; top: -80px; z-index: 1000;
+  padding: 10px 16px; border-radius: 10px; background: var(--gold); color: #14100a; font-weight: 700;
+  transition: top 0.15s ease;
+}
+.skip-link:focus { top: calc(10px + var(--safe-top)); }
+
+#app { min-height: 100dvh; }
+
+.boot-screen {
+  min-height: 100dvh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 24px;
+  text-align: center;
+}
+.boot-mark {
+  width: 76px; height: 76px; display: grid; place-items: center; border-radius: 24px;
+  color: var(--gold); font-size: 38px; font-weight: 800; font-family: var(--serif);
+  background: linear-gradient(160deg, #11283d, #071420);
+  border: 1px solid rgba(230, 187, 114, 0.42); box-shadow: var(--shadow);
+}
+.boot-title { margin: 6px 0 0; font-size: 22px; font-weight: 700; letter-spacing: 0.08em; }
+.boot-hint { margin: 0; color: var(--muted); font-size: 14px; }
+
+.toast-root {
+  position: fixed; left: 50%; bottom: calc(92px + var(--safe-bottom)); z-index: 900; transform: translateX(-50%);
+  display: flex; flex-direction: column; gap: 8px; width: max-content; max-width: min(92vw, 420px); pointer-events: none;
+}
+@media (min-width: 960px) { .toast-root { bottom: 28px; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}

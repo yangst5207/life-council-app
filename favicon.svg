@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0d2438"/>
+      <stop offset="1" stop-color="#050b12"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#bg)"/>
+  <circle cx="32" cy="32" r="21" fill="none" stroke="#e6bb72" stroke-width="2.4" stroke-dasharray="25 8"/>
+  <circle cx="32" cy="32" r="13.5" fill="#071420" stroke="#e6bb72" stroke-width="1.4"/>
+  <circle cx="32" cy="11" r="2.4" fill="#5ea9ff"/>
+  <circle cx="53" cy="32" r="2.4" fill="#e2a04f"/>
+  <circle cx="32" cy="53" r="2.4" fill="#3dd6c6"/>
+  <circle cx="11" cy="32" r="2.4" fill="#e06b85"/>
+  <text x="32" y="41" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-weight="700" font-size="20" fill="#e6bb72">智</text>
+</svg>

@@ -1,16 +1,100 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#0d2438"/>
-      <stop offset="1" stop-color="#050b12"/>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1d1b58"/>
+      <stop offset="0.48" stop-color="#12153d"/>
+      <stop offset="1" stop-color="#070a20"/>
     </linearGradient>
+    <radialGradient id="glowViolet" cx="0.2" cy="0.14" r="0.68">
+      <stop offset="0" stop-color="#8f6dff" stop-opacity="0.58"/>
+      <stop offset="0.48" stop-color="#5b5cff" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#5b5cff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowCyan" cx="0.86" cy="0.9" r="0.62">
+      <stop offset="0" stop-color="#22d3ee" stop-opacity="0.34"/>
+      <stop offset="1" stop-color="#22d3ee" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="core" cx="0.36" cy="0.3" r="0.85">
+      <stop offset="0" stop-color="#293a82"/>
+      <stop offset="0.58" stop-color="#111840"/>
+      <stop offset="1" stop-color="#070a1e"/>
+    </radialGradient>
+    <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffe7a3" stop-opacity="0.75"/>
+      <stop offset="0.45" stop-color="#8ed9ff" stop-opacity="0.32"/>
+      <stop offset="1" stop-color="#7a76ff" stop-opacity="0.55"/>
+    </linearGradient>
+    <linearGradient id="goldRing" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff5cf"/>
+      <stop offset="0.5" stop-color="#ffd06e"/>
+      <stop offset="1" stop-color="#ff9d61"/>
+    </linearGradient>
+    <linearGradient id="spark" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.55" stop-color="#fff2bd"/>
+      <stop offset="1" stop-color="#ffc35c"/>
+    </linearGradient>
+    <linearGradient id="north" x1="0.5" y1="0" x2="0.5" y2="1">
+      <stop offset="0" stop-color="#ffeb9d"/>
+      <stop offset="0.42" stop-color="#ffbe4f"/>
+      <stop offset="1" stop-color="#ff6a5f"/>
+    </linearGradient>
+    <linearGradient id="east" x1="0.5" y1="0" x2="0.5" y2="1">
+      <stop offset="0" stop-color="#b6f7ff"/>
+      <stop offset="0.42" stop-color="#40cbff"/>
+      <stop offset="1" stop-color="#4b72ff"/>
+    </linearGradient>
+    <linearGradient id="south" x1="0.5" y1="0" x2="0.5" y2="1">
+      <stop offset="0" stop-color="#ffc3f1"/>
+      <stop offset="0.42" stop-color="#d583ff"/>
+      <stop offset="1" stop-color="#765cff"/>
+    </linearGradient>
+    <linearGradient id="west" x1="0.5" y1="0" x2="0.5" y2="1">
+      <stop offset="0" stop-color="#b8ffe8"/>
+      <stop offset="0.42" stop-color="#35e6bf"/>
+      <stop offset="1" stop-color="#0eafa4"/>
+    </linearGradient>
+    <filter id="softGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="30"/>
+    </filter>
+    <filter id="drop" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="18" stdDeviation="18" flood-color="#02040f" flood-opacity="0.5"/>
+    </filter>
+    <filter id="coreGlow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="16" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  <clipPath id="squircle"><rect width="1024" height="1024" rx="228"/></clipPath>
   </defs>
-  <rect width="64" height="64" rx="14" fill="url(#bg)"/>
-  <circle cx="32" cy="32" r="21" fill="none" stroke="#e6bb72" stroke-width="2.4" stroke-dasharray="25 8"/>
-  <circle cx="32" cy="32" r="13.5" fill="#071420" stroke="#e6bb72" stroke-width="1.4"/>
-  <circle cx="32" cy="11" r="2.4" fill="#5ea9ff"/>
-  <circle cx="53" cy="32" r="2.4" fill="#e2a04f"/>
-  <circle cx="32" cy="53" r="2.4" fill="#3dd6c6"/>
-  <circle cx="11" cy="32" r="2.4" fill="#e06b85"/>
-  <text x="32" y="41" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-weight="700" font-size="20" fill="#e6bb72">智</text>
+  <g clip-path="url(#squircle)">
+
+  <rect width="1024" height="1024" fill="url(#bg)"/>
+  <rect width="1024" height="1024" fill="url(#glowViolet)"/>
+  <rect width="1024" height="1024" fill="url(#glowCyan)"/>
+
+  <circle cx="512" cy="512" r="456" fill="none" stroke="#ffffff" stroke-width="2" opacity="0.07"/>
+  <circle cx="512" cy="512" r="396" fill="none" stroke="url(#ring)" stroke-width="3" opacity="0.72"/>
+
+  <!-- four perspectives radiating toward one decision -->
+  <g filter="url(#softGlow)" opacity="0.42">
+    <g transform="rotate(0 512 512)"><path d="M512 148 C540 272 624 366 604 446 L512 512 L420 446 C400 366 484 272 512 148 Z" fill="url(#north)"/></g>
+    <g transform="rotate(90 512 512)"><path d="M512 148 C540 272 624 366 604 446 L512 512 L420 446 C400 366 484 272 512 148 Z" fill="url(#east)"/></g>
+    <g transform="rotate(180 512 512)"><path d="M512 148 C540 272 624 366 604 446 L512 512 L420 446 C400 366 484 272 512 148 Z" fill="url(#south)"/></g>
+    <g transform="rotate(270 512 512)"><path d="M512 148 C540 272 624 366 604 446 L512 512 L420 446 C400 366 484 272 512 148 Z" fill="url(#west)"/></g>
+  </g>
+
+  <g filter="url(#drop)" stroke-width="26" stroke-linejoin="round" stroke-linecap="round">
+    <g transform="rotate(0 512 512)"><path d="M512 148 C540 272 624 366 604 446 L512 512 L420 446 C400 366 484 272 512 148 Z" fill="url(#north)" stroke="url(#north)"/></g>
+    <g transform="rotate(90 512 512)"><path d="M512 148 C540 272 624 366 604 446 L512 512 L420 446 C400 366 484 272 512 148 Z" fill="url(#east)" stroke="url(#east)"/></g>
+    <g transform="rotate(180 512 512)"><path d="M512 148 C540 272 624 366 604 446 L512 512 L420 446 C400 366 484 272 512 148 Z" fill="url(#south)" stroke="url(#south)"/></g>
+    <g transform="rotate(270 512 512)"><path d="M512 148 C540 272 624 366 604 446 L512 512 L420 446 C400 366 484 272 512 148 Z" fill="url(#west)" stroke="url(#west)"/></g>
+  </g>
+
+  <!-- warm core: the decision you keep for yourself -->
+  <circle cx="512" cy="512" r="118" fill="#030617" opacity="0.5"/>
+  <circle cx="512" cy="512" r="108" fill="url(#core)" stroke="url(#goldRing)" stroke-width="11"/>
+  <circle cx="512" cy="512" r="121" fill="none" stroke="#9bd9ff" stroke-width="2.5" opacity="0.26"/>
+  <path d="M512 430 C518 484 538 504 594 512 C538 520 518 540 512 594 C506 540 486 520 430 512 C486 504 506 484 512 430 Z"
+        fill="url(#spark)" filter="url(#coreGlow)"/>
+  </g>
 </svg>

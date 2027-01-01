@@ -146,7 +146,7 @@ function aiConfigured() {
 }
 
 function brandMark(compact = false) {
-  return `<a class="brand" href="#/home" aria-label="人生选择智囊团 首页"><span class="brand-mark" aria-hidden="true">智</span><span class="brand-text"><strong>人生选择智囊团</strong>${compact ? '' : '<small>4 人智囊团 · 想清楚再决定</small>'}</span></a>`;
+  return `<a class="brand" href="#/home" aria-label="人生选择智囊团 首页"><span class="brand-mark" aria-hidden="true"><img src="icons/icon-192.png" alt=""></span><span class="brand-text"><strong>人生选择智囊团</strong>${compact ? '' : '<small>4 人智囊团 · 想清楚再决定</small>'}</span></a>`;
 }
 
 function parseRoute(hash = typeof location !== 'undefined' ? location.hash : '') {
@@ -263,7 +263,7 @@ function renderHome() {
       <div class="hero-visual" aria-hidden="true">
         <div class="orbit-ring orbit-ring--one"></div>
         <div class="orbit-ring orbit-ring--two"></div>
-        <div class="hero-mark"><span>智</span><small>想清楚<br>再决定</small></div>
+        <div class="hero-mark"><img src="icons/icon-512.png" alt=""><small>想清楚<br>再决定</small></div>
         <div class="orbit-card orbit-card--a" style="--accent:#e07b5a"><b>曹操</b><span>资源与权责</span></div>
         <div class="orbit-card orbit-card--b" style="--accent:#5ea9ff"><b>诸葛亮</b><span>路径与条件</span></div>
         <div class="orbit-card orbit-card--c" style="--accent:#3dd6c6"><b>马斯克</b><span>选项与验证</span></div>

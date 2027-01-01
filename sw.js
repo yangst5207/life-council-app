@@ -1,5 +1,5 @@
 /* 人生选择智囊团 — 离线缓存 Service Worker */
-const CACHE_NAME = 'life-council-v2';
+const CACHE_NAME = 'life-council-v3';
 
 const ASSETS = [
   './',

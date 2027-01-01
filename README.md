@@ -4,9 +4,9 @@
 
 一个可以离线使用的本地优先网页应用（PWA）。不配置任何 Key 也能完成“选类型 → 补关键信息 → 得到离线分析报告”；想进一步推演时，填入自己的 DeepSeek 或其他 OpenAI 兼容 API Key，即可让四个视角按 Skill 流程流式对话。
 
-> **当前使用方式（Windows 本地版）**：双击桌面快捷方式「人生选择智囊团」，或双击项目里的 `启动人生选择智囊团.bat`，会自动启动本地服务并用 Edge 以应用窗口打开。离线可用、无需登录、无需联网。
+> **公网版已上线（GitHub Pages）**：<https://yangst5207.github.io/life-council-app/> · 仓库：<https://github.com/yangst5207/life-council-app>。浏览器打开后可“安装应用 / 添加到主屏幕”，首次加载完成后离线可用。
 >
-> 公网版（GitHub Pages）尚未部署：当前网络无法完成 GitHub 登录；部署方法保留在文末，网络允许时可自行上线。
+> **Windows 本地版**：双击桌面快捷方式「人生选择智囊团」，或双击项目里的 `启动人生选择智囊团.bat`，会自动启动本地服务并用 Edge 以应用窗口打开。无需登录、无需联网、数据只保存在本机浏览器。
 
 ![首页桌面版](docs/screenshots/home-desktop.png)
 
@@ -109,15 +109,16 @@ node --check js/app.js
 
 ## 部署到 GitHub Pages
 
-1. 在 GitHub 新建公开仓库 `life-council-app`（建议公开，Pages 免费）。
-2. 把本目录作为仓库根目录推送到 `main` 分支（`index.html` 必须在仓库根目录）。
-3. 进入仓库 **Settings → Pages**，Source 选择 **Deploy from a branch**，分支选 `main`，目录选 `/(root)`，保存。
-4. 等待 Actions/Pages 构建完成，访问 `https://<你的用户名>.github.io/life-council-app/`。
-5. 本项目所有资源路径均为相对路径，且已验证 `/life-council-app/` 这种项目子路径可离线加载。
+本项目已部署完成：
 
-> 没有自定义域名时首次打开可能需要几十秒；国内网络访问 GitHub Pages 的稳定性取决于你的网络环境。
->
-> 注：当前交付版本未执行公网部署（GitHub 登录受网络限制）；本地版功能完整。
+- **公网地址**：<https://yangst5207.github.io/life-council-app/>
+- **公开仓库**：<https://github.com/yangst5207/life-council-app>
+- **部署配置**：`main` 分支根目录 / GitHub Pages `Deploy from a branch`（`build_type: legacy`）
+- **更新方式**：修改后 `git add` → `git commit` → `git push origin main`，等待 Pages 构建（通常几十秒到几分钟）。
+
+如需迁移到自己的账号：新建公开仓库 `life-council-app` → 把本目录推送到 `main`（`index.html` 在根目录）→ **Settings → Pages** 选择 `main` / `/(root)` → 访问 `https://<用户名>.github.io/life-council-app/`。本项目所有路径均为相对路径，已验证子路径下可离线加载。
+
+> 国内网络访问 GitHub Pages 的稳定性取决于网络环境；首次打开可能需要几十秒。
 
 ## 已实现范围与已知边界
 
